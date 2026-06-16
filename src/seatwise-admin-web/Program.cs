@@ -1,0 +1,75 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect; 
+using Microsoft.IdentityModel.Tokens; 
+using Microsoft.AspNetCore.Authentication;
+using Duende.IdentityModel;
+
+
+var builder = WebApplication.CreateBuilder(args);
+
+
+
+// Add services to the container.
+builder.Services.AddRazorPages();
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = "oidc";
+})
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "__Host-MyClientApp";
+    })
+    .AddOpenIdConnect(authenticationScheme: "oidc", options =>
+    {
+        options.Authority = "https://localhost:5001/";
+
+        options.ClientId = "seatwise-admin-web";
+        options.ClientSecret = "service.secret";
+
+        // code flow + PKCE (PKCE is turned on by default)
+        options.ResponseType = "code";
+        options.UsePkce = true;
+
+        options.Scope.Clear();
+        options.Scope.Add("openid");
+
+        // not mapped by default
+        options.ClaimActions.MapAll();
+        options.ClaimActions.MapCustomJson("address", json => json.GetRawText());
+
+        options.GetClaimsFromUserInfoEndpoint = true;
+        options.SaveTokens = true;
+
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            NameClaimType = JwtClaimTypes.Name,
+            RoleClaimType = JwtClaimTypes.Role,
+        };
+
+        options.DisableTelemetry = true;
+    });
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+
+app.UseRouting();
+
+app.UseAuthorization();
+
+app.MapStaticAssets();
+app.MapRazorPages()
+   .WithStaticAssets()
+   .RequireAuthorization();
+
+app.Run();

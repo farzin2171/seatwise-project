@@ -1,0 +1,154 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\MyWork\\seatwise-project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{DB367A3E-D076-3BF4-C35F-6040689A88D9}|src\\seatwise-admin-web\\seatwise-admin-web.csproj|c:\\mywork\\seatwise-project\\src\\seatwise-admin-web\\seatwise-admin-web.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{DB367A3E-D076-3BF4-C35F-6040689A88D9}|src\\seatwise-admin-web\\seatwise-admin-web.csproj|solutionrelative:src\\seatwise-admin-web\\seatwise-admin-web.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB367A3E-D076-3BF4-C35F-6040689A88D9}|src\\seatwise-admin-web\\seatwise-admin-web.csproj|c:\\mywork\\seatwise-project\\src\\seatwise-admin-web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB367A3E-D076-3BF4-C35F-6040689A88D9}|src\\seatwise-admin-web\\seatwise-admin-web.csproj|solutionrelative:src\\seatwise-admin-web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{49FC36B7-4F0F-1667-5D03-F67FF5C07CD1}|src\\seatwise-identity\\seatwise-identity.csproj|c:\\mywork\\seatwise-project\\src\\seatwise-identity\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{49FC36B7-4F0F-1667-5D03-F67FF5C07CD1}|src\\seatwise-identity\\seatwise-identity.csproj|solutionrelative:src\\seatwise-identity\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB367A3E-D076-3BF4-C35F-6040689A88D9}|src\\seatwise-admin-web\\seatwise-admin-web.csproj|c:\\mywork\\seatwise-project\\src\\seatwise-admin-web\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DB367A3E-D076-3BF4-C35F-6040689A88D9}|src\\seatwise-admin-web\\seatwise-admin-web.csproj|solutionrelative:src\\seatwise-admin-web\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{49FC36B7-4F0F-1667-5D03-F67FF5C07CD1}|src\\seatwise-identity\\seatwise-identity.csproj|c:\\mywork\\seatwise-project\\src\\seatwise-identity\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{49FC36B7-4F0F-1667-5D03-F67FF5C07CD1}|src\\seatwise-identity\\seatwise-identity.csproj|solutionrelative:src\\seatwise-identity\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{49FC36B7-4F0F-1667-5D03-F67FF5C07CD1}|src\\seatwise-identity\\seatwise-identity.csproj|c:\\mywork\\seatwise-project\\src\\seatwise-identity\\seatwise-identity.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{49FC36B7-4F0F-1667-5D03-F67FF5C07CD1}|src\\seatwise-identity\\seatwise-identity.csproj|solutionrelative:src\\seatwise-identity\\seatwise-identity.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:135:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Config.cs",
+              "DocumentMoniker": "C:\\MyWork\\seatwise-project\\src\\seatwise-identity\\Config.cs",
+              "RelativeDocumentMoniker": "src\\seatwise-identity\\Config.cs",
+              "ToolTip": "C:\\MyWork\\seatwise-project\\src\\seatwise-identity\\Config.cs",
+              "RelativeToolTip": "src\\seatwise-identity\\Config.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-14T23:17:49.218Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "seatwise-admin-web",
+              "DocumentMoniker": "C:\\MyWork\\seatwise-project\\src\\seatwise-admin-web\\seatwise-admin-web.csproj",
+              "RelativeDocumentMoniker": "src\\seatwise-admin-web\\seatwise-admin-web.csproj",
+              "ToolTip": "C:\\MyWork\\seatwise-project\\src\\seatwise-admin-web\\seatwise-admin-web.csproj",
+              "RelativeToolTip": "src\\seatwise-admin-web\\seatwise-admin-web.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-06-14T23:12:31.261Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\MyWork\\seatwise-project\\src\\seatwise-identity\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "src\\seatwise-identity\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\MyWork\\seatwise-project\\src\\seatwise-identity\\Properties\\launchSettings.json",
+              "RelativeToolTip": "src\\seatwise-identity\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-14T23:13:20.095Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "seatwise-identity",
+              "DocumentMoniker": "C:\\MyWork\\seatwise-project\\src\\seatwise-identity\\seatwise-identity.csproj",
+              "RelativeDocumentMoniker": "src\\seatwise-identity\\seatwise-identity.csproj",
+              "ToolTip": "C:\\MyWork\\seatwise-project\\src\\seatwise-identity\\seatwise-identity.csproj",
+              "RelativeToolTip": "src\\seatwise-identity\\seatwise-identity.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-06-14T23:13:13.393Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\MyWork\\seatwise-project\\src\\seatwise-admin-web\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "src\\seatwise-admin-web\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\MyWork\\seatwise-project\\src\\seatwise-admin-web\\Properties\\launchSettings.json",
+              "RelativeToolTip": "src\\seatwise-admin-web\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABAAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-14T23:12:57.082Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\MyWork\\seatwise-project\\src\\seatwise-admin-web\\Program.cs",
+              "RelativeDocumentMoniker": "src\\seatwise-admin-web\\Program.cs",
+              "ToolTip": "C:\\MyWork\\seatwise-project\\src\\seatwise-admin-web\\Program.cs",
+              "RelativeToolTip": "src\\seatwise-admin-web\\Program.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAwwDMAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-14T23:12:37.198Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "src\\seatwise-admin-web\\seatwise-admin-web.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\seatwise-identity\\seatwise-identity.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
