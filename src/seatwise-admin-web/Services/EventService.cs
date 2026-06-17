@@ -10,6 +10,8 @@ public class EventService(AppDbContext db) : IEventService
     public async Task<PagedResult<EventSummaryDto>> SearchAsync(
         string? keyword, DateTimeOffset? startDate, DateTimeOffset? endDate, int page, int pageSize)
     {
+        // Keyword filter translates fine to SQL; DateTimeOffset comparisons and ORDER BY do not in EF Core SQLite,
+        // so date-range filtering and sorting are applied client-side after loading.
         var query = db.Events
             .Include(e => e.Venue)
             .Include(e => e.Performer)
@@ -24,15 +26,18 @@ public class EventService(AppDbContext db) : IEventService
                 e.Description.ToLower().Contains(lower));
         }
 
+        var loaded = await query.ToListAsync();
+
+        IEnumerable<Domain.Event> filtered = loaded;
         if (startDate.HasValue)
-            query = query.Where(e => e.EventDate >= startDate.Value);
-
+            filtered = filtered.Where(e => e.EventDate >= startDate.Value);
         if (endDate.HasValue)
-            query = query.Where(e => e.EventDate <= endDate.Value);
+            filtered = filtered.Where(e => e.EventDate <= endDate.Value);
 
-        var totalCount = await query.CountAsync();
+        var allMatching = filtered.ToList();
+        var totalCount = allMatching.Count;
 
-        var items = await query
+        var items = allMatching
             .OrderBy(e => e.EventDate)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
@@ -44,7 +49,7 @@ public class EventService(AppDbContext db) : IEventService
                 e.Venue.Name,
                 e.Performer.Name,
                 e.Tickets.Count(t => t.Status == TicketStatus.Available)))
-            .ToListAsync();
+            .ToList();
 
         return new PagedResult<EventSummaryDto>(page, pageSize, totalCount, items);
     }

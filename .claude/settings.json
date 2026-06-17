@@ -6,7 +6,15 @@
       "PowerShell(cd \"c:\\\\MyWork\\\\seatwise-project\" && powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/setup-tasks.ps1\" -Json 2>&1)",
       "PowerShell(cd \"c:\\\\MyWork\\\\seatwise-project\" && powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json -RequireTasks -IncludeTasks 2>&1)",
       "PowerShell(cd \"c:\\\\MyWork\\\\seatwise-project\" && powershell -ExecutionPolicy Bypass -File \".specify/extensions/git/scripts/powershell/auto-commit.ps1\" after_implement 2>&1)",
-      "Bash(git rm *)"
+      "Bash(git rm *)",
+      "PowerShell(Invoke-RestMethod -Uri \"https://localhost:6001/events/1\" -SkipCertificateCheck)",
+      "PowerShell(Stop-Process -Id 40028 -Force)",
+      "PowerShell(Set-Location c:\\\\MyWork\\\\seatwise-project; $p = Start-Process -FilePath \"dotnet\" -ArgumentList \"run --project src/seatwise-admin-web --launch-profile https\" -PassThru; Write-Host \"PID: $\\($p.Id\\)\")",
+      "PowerShell($maxWait = 30; $waited = 0; do { Start-Sleep -Seconds 2; $waited += 2; try { $null = Invoke-WebRequest -Uri \"https://localhost:6001/events/1\" -SkipCertificateCheck -TimeoutSec 3 -ErrorAction Stop; break } catch { if \\($waited -ge $maxWait\\) { Write-Host \"Timeout\"; break } } } while \\($true\\); Write-Host \"Ready after ${waited}s\")",
+      "PowerShell(Stop-Process -Id 34256 -Force)",
+      "PowerShell($waited = 0; do { Start-Sleep -Seconds 2; $waited += 2; try { $null = Invoke-WebRequest -Uri \"https://localhost:6001/events/1\" -SkipCertificateCheck -TimeoutSec 3 -ErrorAction Stop; break } catch { if \\($waited -ge 30\\) { Write-Host \"Timeout\"; break } } } while \\($true\\); Write-Host \"Ready after ${waited}s\")",
+      "PowerShell(Stop-Process -Id 40404 -Force)",
+      "PowerShell(Set-Location c:\\\\MyWork\\\\seatwise-project; $p = Start-Process -FilePath \"dotnet\" -ArgumentList \"run --project src/seatwise-admin-web --launch-profile https\" -PassThru; $waited = 0; do { Start-Sleep -Seconds 2; $waited += 2; try { $null = Invoke-WebRequest -Uri \"https://localhost:6001/events/1\" -SkipCertificateCheck -TimeoutSec 3 -ErrorAction Stop; break } catch { if \\($waited -ge 30\\) { Write-Host \"Timeout\"; break } } } while \\($true\\); Write-Host \"PID=$\\($p.Id\\) ready after ${waited}s\")"
     ]
   }
 }

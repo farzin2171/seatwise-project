@@ -131,9 +131,9 @@ All new source files are created inside `src/seatwise-admin-web/`.
 
 **Purpose**: End-to-end validation of all three capabilities and non-functional requirements (persistence, concurrency safety).
 
-- [ ] T038 Run all quickstart.md scenarios in order: view event detail, keyword search, date-range search, no-filter search, book tickets, verify 409 on repeat booking
-- [ ] T039 [P] Verify data persists across restart — book tickets, stop the app (`Ctrl+C`), restart with `dotnet run`, re-fetch event detail and confirm booked tickets still show `Booked` status
-- [ ] T040 [P] Verify double-booking prevention — book tickets 1 and 2, then attempt to book ticket 1 alone and confirm the response is 409 Conflict with `conflictingTicketIds: [1]`
+- [x] T038 Run all quickstart.md scenarios in order: view event detail, keyword search, date-range search, no-filter search, book tickets, verify 409 on repeat booking
+- [x] T039 [P] Verify data persists across restart — book tickets, stop the app (`Ctrl+C`), restart with `dotnet run`, re-fetch event detail and confirm booked tickets still show `Booked` status
+- [x] T040 [P] Verify double-booking prevention — book tickets 1 and 2, then attempt to book ticket 1 alone and confirm the response is 409 Conflict with `conflictingTicketIds: [1]`
 
 ---
 
