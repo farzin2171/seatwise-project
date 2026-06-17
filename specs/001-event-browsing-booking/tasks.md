@@ -23,8 +23,8 @@ All new source files are created inside `src/seatwise-admin-web/`.
 
 **Purpose**: Wire up the two capabilities the existing project lacks — EF Core packages and MVC controller registration — before any feature work begins.
 
-- [ ] T001 Add NuGet packages `Microsoft.EntityFrameworkCore.Sqlite 10.0.9` and `Microsoft.EntityFrameworkCore.Tools 10.0.9` to `src/seatwise-admin-web/seatwise-admin-web.csproj`
-- [ ] T002 Register MVC controllers with `AddControllers()` (including `JsonStringEnumConverter`) and add `app.MapControllers()` after `app.MapRazorPages()` in `src/seatwise-admin-web/Program.cs`
+- [x] T001 Add NuGet packages `Microsoft.EntityFrameworkCore.Sqlite 10.0.9` and `Microsoft.EntityFrameworkCore.Tools 10.0.9` to `src/seatwise-admin-web/seatwise-admin-web.csproj`
+- [x] T002 Register MVC controllers with `AddControllers()` (including `JsonStringEnumConverter`) and add `app.MapControllers()` after `app.MapRazorPages()` in `src/seatwise-admin-web/Program.cs`
 
 ---
 

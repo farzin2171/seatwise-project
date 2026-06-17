@@ -78,13 +78,12 @@
               "RelativeToolTip": "src\\seatwise-identity\\Config.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-14T23:17:49.218Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-14T23:17:49.218Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "seatwise-admin-web",
+              "Title": "seatwise-admin-web.csproj",
               "DocumentMoniker": "C:\\MyWork\\seatwise-project\\src\\seatwise-admin-web\\seatwise-admin-web.csproj",
               "RelativeDocumentMoniker": "src\\seatwise-admin-web\\seatwise-admin-web.csproj",
               "ToolTip": "C:\\MyWork\\seatwise-project\\src\\seatwise-admin-web\\seatwise-admin-web.csproj",
@@ -104,13 +103,12 @@
               "RelativeToolTip": "src\\seatwise-identity\\Properties\\launchSettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-06-14T23:13:20.095Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-14T23:13:20.095Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "seatwise-identity",
+              "Title": "seatwise-identity.csproj",
               "DocumentMoniker": "C:\\MyWork\\seatwise-project\\src\\seatwise-identity\\seatwise-identity.csproj",
               "RelativeDocumentMoniker": "src\\seatwise-identity\\seatwise-identity.csproj",
               "ToolTip": "C:\\MyWork\\seatwise-project\\src\\seatwise-identity\\seatwise-identity.csproj",
@@ -130,8 +128,7 @@
               "RelativeToolTip": "src\\seatwise-admin-web\\Properties\\launchSettings.json",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAABAAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-06-14T23:12:57.082Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-14T23:12:57.082Z"
             },
             {
               "$type": "Document",
@@ -143,8 +140,7 @@
               "RelativeToolTip": "src\\seatwise-admin-web\\Program.cs",
               "ViewState": "AgIAACkAAAAAAAAAAAAwwDMAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-14T23:12:37.198Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-14T23:12:37.198Z"
             }
           ]
         }

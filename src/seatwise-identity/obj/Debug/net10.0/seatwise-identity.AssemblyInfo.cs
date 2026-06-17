@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("seatwise-identity")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5fc3083808d0513909f885526fa79f40f1650c12")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e27ce4cdf2a4f13413cef90e7ebcf0cc9d34ce48")]
 [assembly: System.Reflection.AssemblyProductAttribute("seatwise-identity")]
 [assembly: System.Reflection.AssemblyTitleAttribute("seatwise-identity")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
