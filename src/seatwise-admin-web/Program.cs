@@ -4,11 +4,10 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Authentication;
 using Duende.IdentityModel;
 using System.Text.Json.Serialization;
-
+using Microsoft.EntityFrameworkCore;
+using seatwise_admin_web.Data;
 
 var builder = WebApplication.CreateBuilder(args);
-
-
 
 // Add services to the container.
 builder.Services.AddRazorPages();
@@ -17,6 +16,9 @@ builder.Services.AddControllers()
     {
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
     });
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite("Data Source=seatwise.db"));
 
 builder.Services.AddAuthentication(options =>
 {
@@ -58,6 +60,14 @@ builder.Services.AddAuthentication(options =>
     });
 
 var app = builder.Build();
+
+// Migrate and seed on startup
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await context.Database.MigrateAsync();
+    await SeedData.SeedAsync(context);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

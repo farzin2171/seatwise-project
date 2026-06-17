@@ -1,34 +1,82 @@
 # Visual Studio
 .vs/
+*.rsuser
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
+*.sln.iml
 
 # Build output
-bin/
-obj/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+bld/
+artifacts/
 
 # NuGet
 *.nupkg
 *.snupkg
 project.lock.json
 project.fragment.lock.json
-artifacts/
 packages/
+*.nuget.props
+*.nuget.targets
 
-# dotnet
+# dotnet publish / SDK
 .dotnet/
 .publish/
+publish/
+
+# Test results & coverage
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+BenchmarkDotNet.Artifacts/
+
+# MSBuild
+*.binlog
+*.tlog
 
 # SQLite databases
 *.db
 *.db-shm
 *.db-wal
 
+# SQL Server
+*.mdf
+*.ldf
+*.ndf
+
+# Secrets / local config overrides
+appsettings.local.json
+secrets.json
+
+# JetBrains Rider
+.idea/
+*.DotSettings.user
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# Local history
+.localhistory/
+.vshistory/
+.history/
+
 # OS
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
+*.tmp
+*.swp
+*~

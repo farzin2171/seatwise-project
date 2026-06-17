@@ -36,36 +36,36 @@ All new source files are created inside `src/seatwise-admin-web/`.
 
 ### Domain Entities
 
-- [ ] T003 [P] Create `TicketStatus` enum (`Available`, `Booked`) in `src/seatwise-admin-web/Domain/TicketStatus.cs`
-- [ ] T004 [P] Create `BookingStatus` enum (`Confirmed`) in `src/seatwise-admin-web/Domain/BookingStatus.cs`
-- [ ] T005 [P] Create `Venue` entity (Id int PK, Name string, Address string, Capacity int, navigation collection Events) in `src/seatwise-admin-web/Domain/Venue.cs`
-- [ ] T006 [P] Create `Performer` entity (Id int PK, Name string, Description string, navigation collection Events) in `src/seatwise-admin-web/Domain/Performer.cs`
-- [ ] T007 [P] Create `Event` entity (Id int PK, Name string, Description string, EventDate DateTimeOffset, VenueId int FK, PerformerId int FK, navigation to Venue/Performer/Tickets/Bookings) in `src/seatwise-admin-web/Domain/Event.cs`
-- [ ] T008 [P] Create `Ticket` entity (Id int PK, EventId int FK, Section string, Row string, SeatNumber string, Price decimal, Status TicketStatus, BookingId int? nullable FK, navigation to Event/Booking) in `src/seatwise-admin-web/Domain/Ticket.cs`
-- [ ] T009 [P] Create `Booking` entity (Id int PK, UserId string, EventId int FK, TotalPrice decimal, Status BookingStatus, CreatedAt DateTimeOffset, navigation to Event/Tickets collection) in `src/seatwise-admin-web/Domain/Booking.cs`
+- [x] T003 [P] Create `TicketStatus` enum (`Available`, `Booked`) in `src/seatwise-admin-web/Domain/TicketStatus.cs`
+- [x] T004 [P] Create `BookingStatus` enum (`Confirmed`) in `src/seatwise-admin-web/Domain/BookingStatus.cs`
+- [x] T005 [P] Create `Venue` entity (Id int PK, Name string, Address string, Capacity int, navigation collection Events) in `src/seatwise-admin-web/Domain/Venue.cs`
+- [x] T006 [P] Create `Performer` entity (Id int PK, Name string, Description string, navigation collection Events) in `src/seatwise-admin-web/Domain/Performer.cs`
+- [x] T007 [P] Create `Event` entity (Id int PK, Name string, Description string, EventDate DateTimeOffset, VenueId int FK, PerformerId int FK, navigation to Venue/Performer/Tickets/Bookings) in `src/seatwise-admin-web/Domain/Event.cs`
+- [x] T008 [P] Create `Ticket` entity (Id int PK, EventId int FK, Section string, Row string, SeatNumber string, Price decimal, Status TicketStatus, BookingId int? nullable FK, navigation to Event/Booking) in `src/seatwise-admin-web/Domain/Ticket.cs`
+- [x] T009 [P] Create `Booking` entity (Id int PK, UserId string, EventId int FK, TotalPrice decimal, Status BookingStatus, CreatedAt DateTimeOffset, navigation to Event/Tickets collection) in `src/seatwise-admin-web/Domain/Booking.cs`
 
 ### EF Core Configurations
 
-- [ ] T010 [P] Create `VenueConfiguration` (Name max 200, Address max 500, Capacity required) in `src/seatwise-admin-web/Data/Configurations/VenueConfiguration.cs`
-- [ ] T011 [P] Create `PerformerConfiguration` (Name max 200, Description max 1000) in `src/seatwise-admin-web/Data/Configurations/PerformerConfiguration.cs`
-- [ ] T012 [P] Create `EventConfiguration` (Name max 200, Description max 2000, FK constraints, index on EventDate, index on Name) in `src/seatwise-admin-web/Data/Configurations/EventConfiguration.cs`
-- [ ] T013 [P] Create `TicketConfiguration` (Section max 50, Row max 10, SeatNumber max 10, Price precision(10,2) default 0, Status default Available, composite index on (EventId, Status), index on BookingId) in `src/seatwise-admin-web/Data/Configurations/TicketConfiguration.cs`
-- [ ] T014 [P] Create `BookingConfiguration` (UserId max 200, TotalPrice precision(10,2), FK to Event required) in `src/seatwise-admin-web/Data/Configurations/BookingConfiguration.cs`
+- [x] T010 [P] Create `VenueConfiguration` (Name max 200, Address max 500, Capacity required) in `src/seatwise-admin-web/Data/Configurations/VenueConfiguration.cs`
+- [x] T011 [P] Create `PerformerConfiguration` (Name max 200, Description max 1000) in `src/seatwise-admin-web/Data/Configurations/PerformerConfiguration.cs`
+- [x] T012 [P] Create `EventConfiguration` (Name max 200, Description max 2000, FK constraints, index on EventDate, index on Name) in `src/seatwise-admin-web/Data/Configurations/EventConfiguration.cs`
+- [x] T013 [P] Create `TicketConfiguration` (Section max 50, Row max 10, SeatNumber max 10, Price precision(10,2) default 0, Status default Available, composite index on (EventId, Status), index on BookingId) in `src/seatwise-admin-web/Data/Configurations/TicketConfiguration.cs`
+- [x] T014 [P] Create `BookingConfiguration` (UserId max 200, TotalPrice precision(10,2), FK to Event required) in `src/seatwise-admin-web/Data/Configurations/BookingConfiguration.cs`
 
 ### AppDbContext and Registration
 
-- [ ] T015 Create `AppDbContext` with `DbSet<Venue>`, `DbSet<Performer>`, `DbSet<Event>`, `DbSet<Ticket>`, `DbSet<Booking>` applying all five `IEntityTypeConfiguration` classes in `src/seatwise-admin-web/Data/AppDbContext.cs`
-- [ ] T016 Register `AppDbContext` with SQLite (`Data Source=seatwise.db`) via `builder.Services.AddDbContext<AppDbContext>(...)` in `src/seatwise-admin-web/Program.cs`
+- [x] T015 Create `AppDbContext` with `DbSet<Venue>`, `DbSet<Performer>`, `DbSet<Event>`, `DbSet<Ticket>`, `DbSet<Booking>` applying all five `IEntityTypeConfiguration` classes in `src/seatwise-admin-web/Data/AppDbContext.cs`
+- [x] T016 Register `AppDbContext` with SQLite (`Data Source=seatwise.db`) via `builder.Services.AddDbContext<AppDbContext>(...)` in `src/seatwise-admin-web/Program.cs`
 
 ### Seed Data and Startup Wiring
 
-- [ ] T017 Create `SeedData` class with a static async method that inserts 1 Venue ("The Grand Arena"), 1 Performer ("The Headliners"), 3 Events with 2026-Q3 dates, and ~20 Tickets per event (sections A–D, rows 1–5, seats 1–4, prices $50–$150, all Available) in `src/seatwise-admin-web/Data/SeedData.cs`
-- [ ] T018 Wire `await context.Database.MigrateAsync()` then `await SeedData.SeedAsync(context)` (guarded by checking Venue row count) before `app.Run()` in `src/seatwise-admin-web/Program.cs`
+- [x] T017 Create `SeedData` class with a static async method that inserts 1 Venue ("The Grand Arena"), 1 Performer ("The Headliners"), 3 Events with 2026-Q3 dates, and ~20 Tickets per event (sections A–D, rows 1–5, seats 1–4, prices $50–$150, all Available) in `src/seatwise-admin-web/Data/SeedData.cs`
+- [x] T018 Wire `await context.Database.MigrateAsync()` then `await SeedData.SeedAsync(context)` (guarded by checking Venue row count) before `app.Run()` in `src/seatwise-admin-web/Program.cs`
 
 ### Database Migration
 
-- [ ] T019 Generate EF Core migration by running `dotnet ef migrations add InitialSchema --project src/seatwise-admin-web` (creates files under `src/seatwise-admin-web/Migrations/`)
-- [ ] T020 Apply migration by running `dotnet ef database update --project src/seatwise-admin-web` to create `seatwise.db`
+- [x] T019 Generate EF Core migration by running `dotnet ef migrations add InitialSchema --project src/seatwise-admin-web` (creates files under `src/seatwise-admin-web/Migrations/`)
+- [x] T020 Apply migration by running `dotnet ef database update --project src/seatwise-admin-web` to create `seatwise.db`
 
 **Checkpoint**: Run `dotnet run --project src/seatwise-admin-web` and confirm the application starts without errors, `seatwise.db` is created, and seed data is applied on first launch.
 
