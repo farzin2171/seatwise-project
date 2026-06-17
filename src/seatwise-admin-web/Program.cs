@@ -6,6 +6,7 @@ using Duende.IdentityModel;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using seatwise_admin_web.Data;
+using seatwise_admin_web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,8 @@ builder.Services.AddControllers()
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite("Data Source=seatwise.db"));
+
+builder.Services.AddScoped<IEventService, EventService>();
 
 builder.Services.AddAuthentication(options =>
 {

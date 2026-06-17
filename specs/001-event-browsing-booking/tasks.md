@@ -79,12 +79,12 @@ All new source files are created inside `src/seatwise-admin-web/`.
 
 ### Implementation
 
-- [ ] T021 [P] [US1] Create `EventDetailDto` with nested `VenueInfo` and `PerformerInfo` records and a `List<TicketDto>` matching the `GET /events/{id}` 200 response shape in `src/seatwise-admin-web/Dtos/EventDetailDto.cs`
-- [ ] T022 [P] [US1] Create `TicketDto` (Id, Section, Row, SeatNumber, Price, Status as string) matching the tickets array in the `GET /events/{id}` contract in `src/seatwise-admin-web/Dtos/TicketDto.cs`
-- [ ] T023 [US1] Create `IEventService` interface with `Task<EventDetailDto?> GetByIdAsync(int id)` in `src/seatwise-admin-web/Services/IEventService.cs`
-- [ ] T024 [US1] Implement `EventService.GetByIdAsync` — query AppDbContext with `.Include(Venue).Include(Performer).Include(Tickets)`, project to `EventDetailDto`, return null if not found in `src/seatwise-admin-web/Services/EventService.cs`
-- [ ] T025 [US1] Register `IEventService`/`EventService` as scoped via `builder.Services.AddScoped<IEventService, EventService>()` in `src/seatwise-admin-web/Program.cs`
-- [ ] T026 [US1] Create `EventsController` with `[ApiController]`, `[Route("[controller]")]`, and a `GetById([FromRoute] int id)` action that returns 200 with `EventDetailDto` or `NotFound()` in `src/seatwise-admin-web/Controllers/EventsController.cs`
+- [x] T021 [P] [US1] Create `EventDetailDto` with nested `VenueInfo` and `PerformerInfo` records and a `List<TicketDto>` matching the `GET /events/{id}` 200 response shape in `src/seatwise-admin-web/Dtos/EventDetailDto.cs`
+- [x] T022 [P] [US1] Create `TicketDto` (Id, Section, Row, SeatNumber, Price, Status as string) matching the tickets array in the `GET /events/{id}` contract in `src/seatwise-admin-web/Dtos/TicketDto.cs`
+- [x] T023 [US1] Create `IEventService` interface with `Task<EventDetailDto?> GetByIdAsync(int id)` in `src/seatwise-admin-web/Services/IEventService.cs`
+- [x] T024 [US1] Implement `EventService.GetByIdAsync` — query AppDbContext with `.Include(Venue).Include(Performer).Include(Tickets)`, project to `EventDetailDto`, return null if not found in `src/seatwise-admin-web/Services/EventService.cs`
+- [x] T025 [US1] Register `IEventService`/`EventService` as scoped via `builder.Services.AddScoped<IEventService, EventService>()` in `src/seatwise-admin-web/Program.cs`
+- [x] T026 [US1] Create `EventsController` with `[ApiController]`, `[Route("[controller]")]`, and a `GetById([FromRoute] int id)` action that returns 200 with `EventDetailDto` or `NotFound()` in `src/seatwise-admin-web/Controllers/EventsController.cs`
 
 **Checkpoint**: `GET /events/1` returns full event detail including venue, performer, and all tickets. `GET /events/999` returns 404. App restarts cleanly with data intact.
 
