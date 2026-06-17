@@ -116,12 +116,12 @@ All new source files are created inside `src/seatwise-admin-web/`.
 
 ### Implementation
 
-- [ ] T032 [P] [US3] Create `BookingRequest` DTO (UserId string required, TicketIds int[] required non-empty) in `src/seatwise-admin-web/Dtos/BookingRequest.cs`
-- [ ] T033 [P] [US3] Create `BookingResponse` DTO (BookingId, Status string, TotalPrice decimal, TicketCount int) in `src/seatwise-admin-web/Dtos/BookingResponse.cs`
-- [ ] T034 [US3] Create `IBookingService` with `Task<(BookingResponse? booking, int[]? conflictingIds)> CreateAsync(int eventId, BookingRequest request)` in `src/seatwise-admin-web/Services/IBookingService.cs`
-- [ ] T035 [US3] Implement `BookingService.CreateAsync` — open a transaction with `BeginTransactionAsync`, query tickets `WHERE Status = Available AND Id IN (ticketIds)`, compare returned count to requested count (on mismatch compute conflicting IDs as the set difference and return them without booking), otherwise create a `Booking` record with TotalPrice and CreatedAt, set each ticket's `Status = Booked` and `BookingId`, `SaveChangesAsync`, commit transaction in `src/seatwise-admin-web/Services/BookingService.cs`
-- [ ] T036 [US3] Register `IBookingService`/`BookingService` as scoped via `builder.Services.AddScoped<IBookingService, BookingService>()` in `src/seatwise-admin-web/Program.cs`
-- [ ] T037 [US3] Create `BookingsController` with `[ApiController]` and `Create([FromRoute] int eventId, [FromBody] BookingRequest request)` action — return 400 if `ticketIds` is null or empty, 409 with `{ title, conflictingTicketIds }` on conflict, 200 with `BookingResponse` on success in `src/seatwise-admin-web/Controllers/BookingsController.cs`
+- [x] T032 [P] [US3] Create `BookingRequest` DTO (UserId string required, TicketIds int[] required non-empty) in `src/seatwise-admin-web/Dtos/BookingRequest.cs`
+- [x] T033 [P] [US3] Create `BookingResponse` DTO (BookingId, Status string, TotalPrice decimal, TicketCount int) in `src/seatwise-admin-web/Dtos/BookingResponse.cs`
+- [x] T034 [US3] Create `IBookingService` with `Task<(BookingResponse? booking, int[]? conflictingIds)> CreateAsync(int eventId, BookingRequest request)` in `src/seatwise-admin-web/Services/IBookingService.cs`
+- [x] T035 [US3] Implement `BookingService.CreateAsync` — open a transaction with `BeginTransactionAsync`, query tickets `WHERE Status = Available AND Id IN (ticketIds)`, compare returned count to requested count (on mismatch compute conflicting IDs as the set difference and return them without booking), otherwise create a `Booking` record with TotalPrice and CreatedAt, set each ticket's `Status = Booked` and `BookingId`, `SaveChangesAsync`, commit transaction in `src/seatwise-admin-web/Services/BookingService.cs`
+- [x] T036 [US3] Register `IBookingService`/`BookingService` as scoped via `builder.Services.AddScoped<IBookingService, BookingService>()` in `src/seatwise-admin-web/Program.cs`
+- [x] T037 [US3] Create `BookingsController` with `[ApiController]` and `Create([FromRoute] int eventId, [FromBody] BookingRequest request)` action — return 400 if `ticketIds` is null or empty, 409 with `{ title, conflictingTicketIds }` on conflict, 200 with `BookingResponse` on success in `src/seatwise-admin-web/Controllers/BookingsController.cs`
 
 **Checkpoint**: All four booking scenarios from spec work — successful booking, single-conflict rejection, mixed-ticket rejection (none booked), and double-booking prevention (second attempt returns 409).
 
