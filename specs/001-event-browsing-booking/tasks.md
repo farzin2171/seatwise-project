@@ -98,11 +98,11 @@ All new source files are created inside `src/seatwise-admin-web/`.
 
 ### Implementation
 
-- [ ] T027 [P] [US2] Create `EventSummaryDto` (Id, Name, Description, EventDate, VenueName, PerformerName, AvailableTicketCount) matching the `GET /events/search` items shape in `src/seatwise-admin-web/Dtos/EventSummaryDto.cs`
-- [ ] T028 [P] [US2] Create `PagedResult<T>` (Page, PageSize, TotalCount, Items) in `src/seatwise-admin-web/Dtos/PagedResult.cs`
-- [ ] T029 [US2] Add `Task<PagedResult<EventSummaryDto>> SearchAsync(string? keyword, DateTimeOffset? startDate, DateTimeOffset? endDate, int page, int pageSize)` to `IEventService` in `src/seatwise-admin-web/Services/IEventService.cs`
-- [ ] T030 [US2] Implement `EventService.SearchAsync` — apply case-insensitive keyword contains filter on Name and Description, apply inclusive date-range filter, order by EventDate ascending, compute TotalCount, skip/take for pagination, project available ticket count per event in `src/seatwise-admin-web/Services/EventService.cs`
-- [ ] T031 [US2] Add `Search([FromQuery] string? keyword, [FromQuery] DateTimeOffset? startDate, [FromQuery] DateTimeOffset? endDate, [FromQuery] int page = 1, [FromQuery] int pageSize = 20)` action to `EventsController` — always returns 200 with `PagedResult<EventSummaryDto>` in `src/seatwise-admin-web/Controllers/EventsController.cs`
+- [x] T027 [P] [US2] Create `EventSummaryDto` (Id, Name, Description, EventDate, VenueName, PerformerName, AvailableTicketCount) matching the `GET /events/search` items shape in `src/seatwise-admin-web/Dtos/EventSummaryDto.cs`
+- [x] T028 [P] [US2] Create `PagedResult<T>` (Page, PageSize, TotalCount, Items) in `src/seatwise-admin-web/Dtos/PagedResult.cs`
+- [x] T029 [US2] Add `Task<PagedResult<EventSummaryDto>> SearchAsync(string? keyword, DateTimeOffset? startDate, DateTimeOffset? endDate, int page, int pageSize)` to `IEventService` in `src/seatwise-admin-web/Services/IEventService.cs`
+- [x] T030 [US2] Implement `EventService.SearchAsync` — apply case-insensitive keyword contains filter on Name and Description, apply inclusive date-range filter, order by EventDate ascending, compute TotalCount, skip/take for pagination, project available ticket count per event in `src/seatwise-admin-web/Services/EventService.cs`
+- [x] T031 [US2] Add `Search([FromQuery] string? keyword, [FromQuery] DateTimeOffset? startDate, [FromQuery] DateTimeOffset? endDate, [FromQuery] int page = 1, [FromQuery] int pageSize = 20)` action to `EventsController` — always returns 200 with `PagedResult<EventSummaryDto>` in `src/seatwise-admin-web/Controllers/EventsController.cs`
 
 **Checkpoint**: Keyword filter, date-range filter, and no-filter searches all return correct paged results. An unmatched search returns `{ items: [], totalCount: 0 }` with HTTP 200.
 

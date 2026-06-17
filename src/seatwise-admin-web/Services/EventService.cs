@@ -1,11 +1,54 @@
 using Microsoft.EntityFrameworkCore;
 using seatwise_admin_web.Data;
+using seatwise_admin_web.Domain;
 using seatwise_admin_web.Dtos;
 
 namespace seatwise_admin_web.Services;
 
 public class EventService(AppDbContext db) : IEventService
 {
+    public async Task<PagedResult<EventSummaryDto>> SearchAsync(
+        string? keyword, DateTimeOffset? startDate, DateTimeOffset? endDate, int page, int pageSize)
+    {
+        var query = db.Events
+            .Include(e => e.Venue)
+            .Include(e => e.Performer)
+            .Include(e => e.Tickets)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(keyword))
+        {
+            var lower = keyword.ToLower();
+            query = query.Where(e =>
+                e.Name.ToLower().Contains(lower) ||
+                e.Description.ToLower().Contains(lower));
+        }
+
+        if (startDate.HasValue)
+            query = query.Where(e => e.EventDate >= startDate.Value);
+
+        if (endDate.HasValue)
+            query = query.Where(e => e.EventDate <= endDate.Value);
+
+        var totalCount = await query.CountAsync();
+
+        var items = await query
+            .OrderBy(e => e.EventDate)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(e => new EventSummaryDto(
+                e.Id,
+                e.Name,
+                e.Description,
+                e.EventDate,
+                e.Venue.Name,
+                e.Performer.Name,
+                e.Tickets.Count(t => t.Status == TicketStatus.Available)))
+            .ToListAsync();
+
+        return new PagedResult<EventSummaryDto>(page, pageSize, totalCount, items);
+    }
+
     public async Task<EventDetailDto?> GetByIdAsync(int id)
     {
         var ev = await db.Events
